@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the binder over i is empty. At n = 1 the runner exists and the opponent conditions are vacuous, so t = 0 witnesses the claim.",
+      "clause": "runner-count",
+      "conclusion": "For each positive n the consequent asks for a witness for the chosen i at the threshold whose denominator is the total runner count n.",
+      "definitions": "Fin n indexes exactly n runners. Removing the designated index leaves k = n − 1 relative velocities, so the source denominator k + 1 equals the frozen denominator n.",
+      "dependencies": "The count comparison uses the cardinality of Fin n and removal of one member from a finite set. The real cast of a positive n gives the corresponding nonzero denominator.",
+      "hypotheses": "The manuscript assumes a positive total count. In the Lean formula any actual choice of i in Fin n entails positivity.",
+      "nonvacuity": "For each positive n the map sending each index to its nonnegative integer representative viewed as a real is injective, so admissible speed assignments exist.",
+      "quantifiers": "The proposition universally quantifies the natural number n, the velocity embedding and the designated index i in that order. An opponent index j also lies in Fin n.",
+      "scope_and_credit": "Wills counts k coordinates in the approximation constant. Perarnau and Serra count all runners in Conjecture 1 and the moving speeds in Conjectures 2 and 4. https://gdz.sub.uni-goettingen.de/download/pdf/PPN362162050_0072/LOG_0030.pdf#page=4 https://arxiv.org/html/2409.20160v3#Thmtheorem1 https://arxiv.org/html/2409.20160v3#Thmtheorem4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 all trajectories coincide. This entails distance zero between any two distinct indices, so t = 0 cannot witness a claim with at least two runners.",
+      "clause": "common-start",
+      "conclusion": "The two displayed positions are evaluated on the circumference-one track at the common witness time before distance is taken.",
+      "definitions": "The position of index r is the class of t times speed r in the real quotient by the integers. Substituting zero sends every index to the zero class.",
+      "dependencies": "The real-to-UnitAddCircle coercion takes the class modulo one. The origin normalization uses translation invariance of its metric.",
+      "hypotheses": "A common initial point may be translated to zero because the circle distance is invariant under a single simultaneous translation. The Lean position formula fixes that origin.",
+      "nonvacuity": "For example, speeds zero and one give coincident starts and reach antipodal points at time one half.",
+      "quantifiers": "The same time parameter t appears in both position expressions. All runners use the same law at every time.",
+      "scope_and_credit": "The opening paragraph of the survey gives the common start and credits the runner interpretation to Luis Goddyn in the work with Bienia, Gvozdjak, Sebő and Tarsi. https://arxiv.org/html/2409.20160v3#Thmtheorem1 https://arxiv.org/html/2409.20160v3#bib.bib12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One speed may be zero. Opposite signed relative velocities have the same distance to the stationary reference at every time by evenness of the distance to the integers.",
+      "clause": "distinct-constant-velocities",
+      "conclusion": "The claim applies to all such assignments of signed real velocities. Taking absolute values of relative speeds may identify two opponents that impose the same distance constraint.",
+      "definitions": "An embedding is an injective function. Its value at each index is a fixed signed velocity, and multiplication by the real time gives the constant-velocity motion.",
+      "dependencies": "This correspondence uses injectivity, the static type of speed and the formula for relative position on the real quotient by the integers.",
+      "hypotheses": "Injectivity entails that distinct indices have different velocities and that each opponent has nonzero velocity relative to i. The codomain admits positive, negative and zero values.",
+      "nonvacuity": "With two runners, speeds minus one and zero are an admissible assignment and attain the threshold one half at time one half.",
+      "quantifiers": "The statement ranges over every embedding from Fin n into the reals. The same embedding is fixed before the choice of the focal runner and time.",
+      "scope_and_credit": "Survey Conjecture 1 explicitly has pairwise distinct real speeds. The fixed Formal Conjectures main declaration has the same embedding. https://arxiv.org/html/2409.20160v3#Thmtheorem1 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean#L41-L57",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1, time zero works. For n ≥ 2, a witness is positive because it must yield a positive separation from at least one opponent.",
+      "clause": "runner-specific-time",
+      "conclusion": "The target asks each chosen runner for one nonnegative time satisfying all that runner's distance inequalities.",
+      "definitions": "The witness is a real time, and the conjunct 0 ≤ t includes zero. On the quotient, replacing t with its negative negates both positions and preserves their distance.",
+      "dependencies": "The equivalence with the survey's real-time domain uses the even function x ↦ min over m in ℤ of |x − m|. The pinned upstream main statement already uses nonnegative time.",
+      "hypotheses": "The track and all speeds are fixed during the choice of t. The symmetry of the distance to the integers allows a witness t from the survey to be replaced by its absolute value.",
+      "nonvacuity": "The requirement has witnesses in the two-runner case. For distinct velocities v and w, time 1/(2|v − w|) gives relative displacement one half up to sign.",
+      "quantifiers": "The universal binder for i precedes the existential binder for t, and the universal binder for j follows it. Thus t can depend on i and must serve all of its opponents.",
+      "scope_and_credit": "The order of the quantifiers is that of Perarnau and Serra's Conjecture 1 and the fixed Formal Conjectures main statement. https://arxiv.org/html/2409.20160v3#Thmtheorem1 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean#L41-L57",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one runner the opponent quantifier is vacuous. For at least two runners there is an opponent and hence an actual bound to check.",
+      "clause": "all-other-runners",
+      "conclusion": "At the chosen time every opponent of i must satisfy the same threshold.",
+      "definitions": "The finite set of opponent indices is Fin n with i removed. A bound for the minimum over a nonempty set of their distances is equivalent to the same bound on each of its elements.",
+      "dependencies": "The comparison uses the elementary finite-minimum equivalence when there is an opponent. The universally quantified Lean form also handles an empty opponent set.",
+      "hypotheses": "Each j is assumed to differ from i when its bound is applied. No bound on the distance of a runner to itself enters the proposition.",
+      "nonvacuity": "With speeds zero, one and two and focal speed zero, time one third places both opponents at distance one third from the reference.",
+      "quantifiers": "The universal opponent binder is inside the existential time binder, and the implication restricts the inequalities to j distinct from i.",
+      "scope_and_credit": "Equation (1) in the survey takes the minimum over exactly those j different from the designated runner. The fixed upstream main declaration uses the same implication. https://arxiv.org/html/2409.20160v3#Thmtheorem1 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean#L41-L57",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Integer relative displacements give distance zero and half-integer displacements give distance one half, including the two equally short arcs.",
+      "clause": "circle-distance",
+      "conclusion": "The lower bound therefore measures separation of the runners on the track and is the nearest-integer bound on their relative displacement.",
+      "definitions": "For u and v represented by real numbers, the quotient distance is min over m in ℤ of |u − v − m|. Its value is the length of the shorter arc on a circumference-one circle.",
+      "dependencies": "The metric and projection come from Mathlib's UnitAddCircle. The equality with the nearest-integer distance uses the quotient by the integer lattice.",
+      "hypotheses": "Substituting u = t v_j and v = t v_i gives the frozen nearest-integer expression. Reversing the two positions preserves distance by symmetry.",
+      "nonvacuity": "The classes of zero and three quarters have distance one quarter, which illustrates the metric across the identified endpoints of the track.",
+      "quantifiers": "The metric is applied after each real position is projected into UnitAddCircle. Every permitted real time and velocity is interpreted using the same metric.",
+      "scope_and_credit": "Wills defines the distance to the nearest integer on printed p. 254. The survey uses that distance in equation (1), and the upstream Lean declaration uses UnitAddCircle distance. https://gdz.sub.uni-goettingen.de/download/pdf/PPN362162050_0072/LOG_0030.pdf#page=2 https://arxiv.org/html/2409.20160v3#Thmtheorem1 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean#L41-L57",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equally spaced configuration at time 1/n attains equality for the reference speed zero. In the degenerate one-runner case there is no opponent inequality.",
+      "clause": "inclusive-sharp-threshold",
+      "conclusion": "A proof of the frozen claim supplies the lower bound in Wills's optimum. The configuration of speeds zero through n − 1 gives the matching upper bound, since n points on a unit circle have a cyclic gap of at most 1/n and the corresponding difference is a speed in one through n − 1 up to sign.",
+      "definitions": "For k opponents in the stationary frame, Wills's integer-tuple objective is the minimum of k distances from the origin. Its worst-case maximum over time has the proposed value 1/(k + 1).",
+      "dependencies": "The universal lower bound uses the exact integer-to-real reduction detailed in the completeness argument. Integer tuple maxima exist by continuity on the compact period, and the cyclic-gap argument gives sharpness independently.",
+      "hypotheses": "The threshold in Lean is real division by n and the comparison is non-strict. The stationary reference contributes one runner to this count.",
+      "nonvacuity": "At n = 2 opposite points attain exactly one half. More generally the consecutive-integer configuration shows that the same threshold cannot be increased uniformly for n ≥ 2.",
+      "quantifiers": "The threshold is uniform over configurations at fixed total n. The witness time is existential for each i, and the bound holds universally over its opponents at that time.",
+      "scope_and_credit": "Wills's conjecture on p. 256 and Lemma 5 give the constant and its integer form. Cusick's p. 166 proves the equivalent view-obstruction relation and records the sharp upper bound. https://gdz.sub.uni-goettingen.de/download/pdf/PPN362162050_0072/LOG_0030.pdf#page=4 https://gdz.sub.uni-goettingen.de/download/pdf/PPN362162050_0072/LOG_0030.pdf#page=7 https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0009/LOG_0031.pdf#page=3",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "baaf5c96dc5d68310d0163e57c6f8021d61f5a1a5b4c075a24bbbef75dc4edb3",
+  "repository": "lean4human/L4H-20261212-193928-F05A-LonelyRunnerConjecture",
+  "reviewer_operation": "site-review-c1QIClbOGPLmEr9WEiGcfmXKeQzUdRuAxj4ln3gzVUw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On printed p. 254 Wills defines ||x|| as distance to the nearest integer and λ₁(α) as the supremum over integer q of minᵢ ||q αᵢ||. On printed p. 256 he takes κ(k) as the infimum of λ₁ over k-tuples of irrational coordinates and writes the parenthetical conjecture beginning “Vermutlich ist” with value 1/(k + 1), using n for k. Lemma 5 and equation (4.1) on pp. 259–260 identify κ(k) with the infimum over positive integer k-tuples w of max over 0 ≤ t ≤ 1 of minᵢ ||t wᵢ||. The maximum is attained by continuity on the compact period. Cusick's Lemma 1 on p. 166 gives λ(k) = 1 − 2κ(k) for k ≥ 2 and equation (1) records the same integer form. His conjectural λ(k) = (k − 1)/(k + 1) is algebraically equivalent to Wills's conjecture. https://gdz.sub.uni-goettingen.de/download/pdf/PPN362162050_0072/LOG_0030.pdf#page=4 https://gdz.sub.uni-goettingen.de/download/pdf/PPN362162050_0072/LOG_0030.pdf#page=7 https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0009/LOG_0031.pdf#page=3\n\nFor n ≥ 2, fixing i and translating positions by minus the position of i gives the k = n − 1 nonzero relative velocities v_j − v_i. At time t, their distances from the reference are ||t(v_j − v_i)||. Taking absolute values of relative velocities and removing duplicate values preserves every constraint. The standard reduction used in the survey connects distinct positive integer speed sets to signed real speed sets with the exact threshold. For an explicit argument, assume the integer bounds for all sizes up to k. In the case of m ≤ k distinct positive real relative speeds w, Write w = Bβ using a rational basis β of the rational span of its coordinates. By clearing the denominators in B and rescaling β, take B to have integer entries. Let L be the image of B over ℝ. In dimension one the speeds are proportional to positive integers and rescaling time gives the exact bound 1/(m + 1). In dimension at least two, choose a rational vector in L with the same strictly increasing order as w. Choose a nonzero rational direction in L whose first coordinate is zero. After choosing its sign, at least one adjacent gap decreases. Moving to the first adjacent equality produces a positive rational vector in L with fewer than m distinct entries. Clearing denominators and using the integer bound for that smaller count yields a separation strictly greater than 1/(m + 1) at some point of L modulo the integer lattice. The coordinates of β are linearly independent over ℚ, so the continuous orbit tβ is dense modulo the integer lattice by Kronecker's theorem. The image under the integer matrix B gives an actual real time with separation at least 1/(m + 1) by continuity and this strict margin. Evenness allows replacement of that time by its absolute value. Since 1/(m + 1) ≥ 1/(k + 1), this proves the required circle inequality. https://arxiv.org/html/2409.20160v3#Thmtheorem1 https://arxiv.org/html/2409.20160v3#S2 https://arxiv.org/html/2409.20160v3#Thmtheorem4\n\nConversely, attach speed zero to an arbitrary positive integer k-tuple after removing duplicate entries, and apply the frozen assertion to the stationary runner. For m distinct entries it gives 1/(m + 1) ≥ 1/(k + 1). Periodicity moves the witness into the interval from zero to one, and duplicates impose the same inequalities. Thus the frozen assertion supplies precisely the missing uniform lower bound for κ(k). For the tuple 1 through k, the k + 1 circular positions 0,t,…,kt have a gap at most 1/(k + 1) in cyclic order. The difference of the two indices at the gap has absolute value at most k and at least one, giving an opponent no further than 1/(k + 1) from the reference in its distance test. Coincident positions give distance zero. Time 1/(k + 1) gives equally spaced points and attains that bound. Consequently the statement answers the proposed optimum in both directions. https://gdz.sub.uni-goettingen.de/download/pdf/PPN362162050_0072/LOG_0030.pdf#page=7 https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0009/LOG_0031.pdf#page=3\n\nThe fixed Formal Conjectures declaration uses a predicate lonely with a pointwise equivalence to the same opponent distance condition. Substitution of lonely_def in its existential conclusion gives the frozen body, with real division made explicit and ≥ written as ≤ in reverse operand order. The Git blob for the supplied upstream file matches the entry's recorded blob 0357552bdbfbd89243c11b4d7bddeb52f1905cc5 at the recorded upstream commit. The frozen Lean statement matches admin revision 3 and its bytes match targetDigest. All 16 formula occurrences in each language matched the frozen manuscript and parsed with the supplied KaTeX 0.19.1. The assumption paragraph places the opponent condition immediately before the inequality in Chinese and immediately after it in English, with the same scope. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean#L41-L57\n\nBonfioli's Theorems 1 and 2 explicitly count seven and eight positive speeds, giving eight and nine total runners, and report unconditional Lean kernel proofs for those integer formulations, following the computer-assisted reductions of Rosenfeld and Trakulthongchai. The paper describes assembly of its nine-runner theorem by running the compiler directly on archived compiled files. Silver's eighteen-runner paper, §§4.4–4.5 and Table 2, reports coverage through K = 17 moving speeds and uses externally checked finite certificates and geometry-of-numbers inputs for the relevant frontier reductions. The eighteen-runner paper describes nineteen runners as open at that stage. Silver's separate nineteen-runner paper, Theorem 1.2 on p. 3, gives ML(V) ≥ 1/19 for each eighteen-element set of positive integers. Section 6 and Table 3 describe the Lean-checked reduction and the external geometry bound and per-prime certificates it uses. These works support the frozen manuscript's wording of reported computer-assisted coverage through nineteen total runners, with Bonfioli credited for the eight- and nine-runner kernel results. The finite bounds leave the all-count conjecture open, and the same-revision references appropriately present the finite works as background. https://github.com/ElVec1o/lonely-runner-eight-and-nine-runners/blob/2d6ad2ce693e243ce84ac79629228a2319d4964f/paper/main.pdf#page=1 https://zenodo.org/api/records/24662550/files/lonely-runner-paper-v1.0.1.pdf/content#page=5 https://zenodo.org/api/records/24822932/files/lonely-runner-k18-paper.pdf/content#page=3 https://zenodo.org/api/records/24822932/files/lonely-runner-k18-paper.pdf/content#page=17",
+  "source_digest": "226099eb162c6b219b298ac7f668389662e2659655ec378f516987ee2752122a",
+  "target_id": "proposition"
+}
