@@ -31,8 +31,8 @@
         "locator": "Wills (1968), Section 1, printed p. 256, parenthetical conjecture, and Lemma 5. Circle statement in Perarnau–Serra, Conjecture 1. Wills（1968 年）第 1 节第 256 页的猜想及引理 5。圆形跑道表述见 Perarnau–Serra 猜想 1。",
         "path": "README.md",
         "prior_credit": "Wills posed the approximation conjecture. Cusick gave its view-obstruction formulation. Luis Goddyn supplied the runner interpretation in work with Bienia, Gvozdjak, Sebő and Tarsi. The Formal Conjectures Authors provided the Lean statement. Bonfioli formalized the eight- and nine-runner cases. Silver reported computer-assisted proofs through nineteen total runners.\n\nWills 提出逼近常数猜想。Cusick 给出视线遮挡等价表述。Luis Goddyn 在与 Bienia、Gvozdjak、Sebő 和 Tarsi 的合著中给出跑者诠释。Formal Conjectures 项目作者提供了 Lean 题面。Bonfioli 形式化了八人与九人情形。Silver 报告的计算机辅助证明覆盖总人数至多十九人。",
-        "revision": "787ba1c6750527f2944a202b5c622924442d5b21",
-        "sha256": "df6634e9404f834f1f9979d3dfb0b92ed4984d923ffeca0f1d288b66301e5864"
+        "revision": "32bde9fd6f784a78c1b705a6a680186454d0e44a",
+        "sha256": "226099eb162c6b219b298ac7f668389662e2659655ec378f516987ee2752122a"
       },
       "state": "preparing",
       "target_digest": "7ea598c3612dd3fb355e36b3d6e9cec5d5d9f08e57a79404518507e1cee8b4f5"
