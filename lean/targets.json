@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-193928-F05A-LonelyRunnerConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ runners start at the same point at time zero on a circular track of circumference $1$. They move with pairwise distinct constant signed speeds. Does every runner have a time $t\\ge 0$ at which their distance along the track from every other runner is at least $1/n$?",
+          "title": "Lonely Runner Conjecture",
+          "value": "The target makes the separation threshold precise for arbitrary numbers of runners and arbitrary distinct real velocities. It captures simultaneous separation from all opponents at a time chosen for the runner under consideration."
+        },
+        "zh": {
+          "statement": "有 $n$ 名跑者在时刻零从同一点出发，沿周长为 $1$ 的圆形跑道运动。他们各自保持恒定的有向速度，且速度两两不同。是否每名跑者都有一个时刻 $t\\ge 0$，在该时刻与其他每名跑者沿跑道的距离都至少为 $1/n$？",
+          "title": "孤独跑者猜想",
+          "value": "这个目标把任意人数、任意两两不同的实数速度下的距离阈值写成一个可验证命题。对指定跑者，所选时刻必须同时满足与每名其他跑者的距离要求。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jörg M. Wills"
+        ],
+        "locator": "Wills (1968), Section 1, printed p. 256, parenthetical conjecture, and Lemma 5. Circle statement in Perarnau–Serra, Conjecture 1. Wills（1968 年）第 1 节第 256 页的猜想及引理 5。圆形跑道表述见 Perarnau–Serra 猜想 1。",
+        "path": "README.md",
+        "prior_credit": "Wills posed the approximation conjecture. Cusick gave its view-obstruction formulation. Luis Goddyn supplied the runner interpretation in work with Bienia, Gvozdjak, Sebő and Tarsi. The Formal Conjectures Authors provided the Lean statement. Bonfioli formalized the eight- and nine-runner cases. Silver reported computer-assisted proofs through nineteen total runners.\n\nWills 提出逼近常数猜想。Cusick 给出视线遮挡等价表述。Luis Goddyn 在与 Bienia、Gvozdjak、Sebő 和 Tarsi 的合著中给出跑者诠释。Formal Conjectures 项目作者提供了 Lean 题面。Bonfioli 形式化了八人与九人情形。Silver 报告的计算机辅助证明覆盖总人数至多十九人。",
+        "revision": "787ba1c6750527f2944a202b5c622924442d5b21",
+        "sha256": "df6634e9404f834f1f9979d3dfb0b92ed4984d923ffeca0f1d288b66301e5864"
+      },
+      "state": "preparing",
+      "target_digest": "7ea598c3612dd3fb355e36b3d6e9cec5d5d9f08e57a79404518507e1cee8b4f5"
+    }
+  }
 }
