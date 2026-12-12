@@ -24,6 +24,30 @@
           "value": "这个目标把任意人数、任意两两不同的实数速度下的距离阈值写成一个可验证命题。对指定跑者，所选时刻必须同时满足与每名其他跑者的距离要求。"
         }
       },
+      "review": {
+        "boundary_cases": "The n = 0 instance is vacuous because there is no focal index. The n = 1 instance admits time zero since there are no opponents. The n = 2 instance attains precisely one half at the time whose product with the absolute relative speed is one half. At n ≥ 2 coincident starting positions make time zero unsuitable.",
+        "correspondence": {
+          "conclusion": "For each focal runner a nonnegative real time exists at which the distance from that runner to each other runner is at least the reciprocal of the total runner count. The time may vary with the focal runner and is shared by all its opponent inequalities.",
+          "correspondence": "Move to the focal runner's frame by subtracting its velocity from every velocity. The focal runner is stationary and there are k = n − 1 nonzero relative speeds with threshold 1/(k + 1) = 1/n. Conversely, append a stationary runner to any list of distinct positive integer speeds and apply the frozen assertion to that runner. Evenness, the reduction to integer speeds, and the sharp upper bound complete the equivalence.",
+          "definitions": "The real quotient by the integers is a circle of circumference one. Each runner contributes the class of its constant velocity multiplied by the common time. The quotient metric equals the shortest arc length and can be evaluated as distance to the nearest integer of a difference of real representatives.",
+          "hypotheses": "The runner count is positive whenever a focal index exists. The single velocity embedding gives pairwise distinct constant signed real velocities, and the position law ensures coincident initial positions. Translating the initial point to the zero class preserves every track distance.",
+          "reviewer": "site-review-c1QIClbOGPLmEr9WEiGcfmXKeQzUdRuAxj4ln3gzVUw",
+          "scope": "This review concerns the general conjecture on the frozen target and the same-revision manuscript. The cited finite results concern eight and nine runners in Bonfioli and computer-assisted coverage through nineteen total runners in Silver. They are background results for the unrestricted target.",
+          "source_statement": "On printed p. 256 of the 1968 paper, Wills asks whether κ(k) equals 1/(k + 1), where k counts approximation coordinates. Lemma 5 on pp. 259–260 gives the positive integer tuple form. Cusick's Lemma 1 and equation (1) on printed p. 166 identify the equivalent view-obstruction problem. Perarnau and Serra, arXiv:2409.20160v3, Conjecture 1 and equation (1), give the circle statement. https://gdz.sub.uni-goettingen.de/download/pdf/PPN362162050_0072/LOG_0030.pdf#page=4 https://gdz.sub.uni-goettingen.de/download/pdf/PPN362162050_0072/LOG_0030.pdf#page=7 https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0009/LOG_0031.pdf#page=3 https://arxiv.org/html/2409.20160v3#Thmtheorem1"
+        },
+        "dependencies": "The Lean comparison uses Mathlib's Fin, function embeddings, real arithmetic, the real-to-UnitAddCircle projection, and its metric. Unfolding the upstream lonely_def inserts the same distance predicate directly into the existential witness. The literature equivalence uses Wills's Lemma 5, compactness for periodic integer trajectories, circle metric symmetry, and the real-to-integer speed reduction. This is a source and statement audit from frozen inputs.",
+        "domains": "Lean quantifies n over the natural numbers and indexes runners by Fin n. Velocities and witness times are real, positions lie in UnitAddCircle, and the distance threshold is a real number. The original constant takes an infimum over k-tuples of irrational coordinates of a supremum over integer multipliers, with an equivalent continuous-time positive integer tuple form in Lemma 5.",
+        "evidence": {
+          "audit_sha256": "758fcad0371691cb9354f7340687fb33935a040f4eed9c4f35d0131cda02196f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "baaf5c96dc5d68310d0163e57c6f8021d61f5a1a5b4c075a24bbbef75dc4edb3"
+        },
+        "nonvacuity": "Injective velocity assignments exist for every finite positive count, including consecutive integer speeds. At n ≥ 2 there is always at least one opponent for every focal index. The two-runner case has an explicit witness, and consecutive integer speeds attain the proposed universal threshold for the stationary runner.",
+        "preparer": "site-publication-32bde9fd6f784a78c1b705a6a680186454d0e44a",
+        "reviewer": "site-review-c1QIClbOGPLmEr9WEiGcfmXKeQzUdRuAxj4ln3gzVUw",
+        "source_sha256": "226099eb162c6b219b298ac7f668389662e2659655ec378f516987ee2752122a",
+        "target_digest": "7ea598c3612dd3fb355e36b3d6e9cec5d5d9f08e57a79404518507e1cee8b4f5"
+      },
       "source": {
         "authors": [
           "Jörg M. Wills"
@@ -34,7 +58,7 @@
         "revision": "32bde9fd6f784a78c1b705a6a680186454d0e44a",
         "sha256": "226099eb162c6b219b298ac7f668389662e2659655ec378f516987ee2752122a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7ea598c3612dd3fb355e36b3d6e9cec5d5d9f08e57a79404518507e1cee8b4f5"
     }
   }
